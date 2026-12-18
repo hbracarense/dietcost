@@ -11,6 +11,7 @@ jobs:
       _R_CHECK_TEST_TIMING_CPU_TO_ELAPSED_THRESHOLD_: '2'
     steps:
       - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-pandoc@v2
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
