@@ -38,16 +38,22 @@ getPerc <- function(df_nutri, df_meal){
     df_nutri[nrow(df_nutri)+1,] <- c('sugars_perc',(as.numeric(df_nutri$value[df_nutri$nutrient == 'sugars'])*f2/as.numeric(df_nutri$value[df_nutri$nutrient == 'energy']))*100)
   }
   
-  if(alcohol_id != 0 && 'energy' %in% df_nutri$nutrient){
-    df_nutri[nrow(df_nutri)+1,] <- c('alcohol_perc',(sum(df_meal$energy_kj_g[df_meal$food_group_id == alcohol_id])/as.numeric(df_nutri$value[df_nutri$nutrient == 'energy']))*100)
-  }
-  
-  if(discretionary_id != 0 && 'energy' %in% df_nutri$nutrient){
-    df_nutri[nrow(df_nutri)+1,] <- c('discretionary_perc',(sum(df_meal$energy_kj_g[df_meal$food_group_id == discretionary_id])/as.numeric(df_nutri$value[df_nutri$nutrient == 'energy']))*100)
-  }
-  
-  if(takeaway_id != 0 && 'energy' %in% df_nutri$nutrient){
-    df_nutri[nrow(df_nutri)+1,] <- c('takeaway_perc',(sum(df_meal$energy_kj_g[df_meal$food_group_id == takeaway_id])/as.numeric(df_nutri$value[df_nutri$nutrient == 'energy']))*100)
+  if ('energy' %in% df_nutri$nutrient) {
+    energy_total <- as.numeric(df_nutri$value[df_nutri$nutrient == 'energy'])
+
+    group_energy_perc <- function(group_id) {
+      if (group_id == 0) return(0)
+      idx <- df_meal$food_group_id == group_id
+      energy_group <- sum((df_meal$energy_kj_g[idx] / 100) * df_meal$intake[idx])
+      # A zero-energy candidate has undefined percentages; retain the
+      # existing macronutrient treatment rather than aborting the search.
+      if (!is.finite(energy_total) || energy_total <= 0) return(NA_real_)
+      return(energy_group / energy_total * 100)
+    }
+
+    df_nutri[nrow(df_nutri)+1,] <- c('alcohol_perc', group_energy_perc(alcohol_id))
+    df_nutri[nrow(df_nutri)+1,] <- c('discretionary_perc', group_energy_perc(discretionary_id))
+    df_nutri[nrow(df_nutri)+1,] <- c('takeaway_perc', group_energy_perc(takeaway_id))
   }
   return(df_nutri)
 }

@@ -18,6 +18,7 @@ Converted food group serves dataframe.
 }
 \description{
 Converts food group serves dataframe to weekly values.
+Only defined bounds are active; blank lower or upper bounds are not zero.
 }
 \examples{
 food_groups_wk <- convertWeeklyFoodGroups(DIETCOST::food_groups, 'C', 'man');

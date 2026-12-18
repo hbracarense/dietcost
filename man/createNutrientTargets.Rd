@@ -34,4 +34,5 @@ Nutrient targets dataframe.
 }
 \description{
 Adds nutrients data to foods dataframe.
+Blank targets remain missing. For alcohol, discretionary foods and takeaway, a supplied percentage maximum overrides the sheet; NULL preserves the sheet value. An explicitly disabled group has both percentage bounds set to zero.
 }

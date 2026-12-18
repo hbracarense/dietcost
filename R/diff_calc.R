@@ -7,10 +7,7 @@
 #' @return Difference.
 #' @export
 diff_calc <- function(val, min, max){
-  res <- ifelse((val < min),
-                {val - min},
-                ifelse((val > max),
-                       {val - max},
-                       0))
-  return(res)
+  ifelse(!is.na(min) & val < min, val - min,
+         ifelse(!is.na(max) & val > max, val - max,
+                ifelse(is.na(val) & (!is.na(min) | !is.na(max)), NA_real_, 0)))
 }

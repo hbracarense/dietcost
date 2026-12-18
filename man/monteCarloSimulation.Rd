@@ -70,4 +70,5 @@ No R object return. Prints an Excel workbook.
 }
 \description{
 Runs Monte Carlo Simulation and prints results, in .xlsx format, in a single funtion.
+A fresh random starting meal is drawn after each newly exported valid diet.
 }

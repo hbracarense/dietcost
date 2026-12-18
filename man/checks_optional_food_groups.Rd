@@ -15,5 +15,5 @@ checks_optional_food_groups(check, value)
 Minimum percentage of energy intake from optional food group.
 }
 \description{
-If discretionary foods, alcohol or takeaway are permitted, looks for a minimum value and sets zero if missing,
+If allowed, validates an explicit maximum; NULL leaves the source target unchanged. If disabled, returns zero.
 }

@@ -6,8 +6,8 @@
 #' @return Treated food group dataframe.
 #' @export
 treat_groups_df <- function(df, suffix){
-  df <- df %>% replace(is.na(.), 0)
-  df[] <- lapply(df, FUN = function(x) if (is.numeric(x)) return(x/7) else return(x))
+  cols <- setdiff(names(df), "food_group")
+  df[cols] <- lapply(df[cols], function(x) as.numeric(x)/7)
   icol <- which(names(df) %in% 'food_group')
   colnames(df)[-icol] <- paste(colnames(df)[-icol],suffix,sep = '_')
   return(df)

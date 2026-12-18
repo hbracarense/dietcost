@@ -10,7 +10,8 @@ foodData(
   diets,
   max_scale,
   emission_cols = NULL,
-  override_min = NULL
+  override_min = NULL,
+  period_scale = 1
 )
 }
 \arguments{
@@ -20,11 +21,12 @@ foodData(
 
 \item{diets}{Chosen diets. Constraint sheets in foods dataset must be of format 'constraints_DIETNAME_diet_foods', then the parameter passed will be DIETNAME. Can be a vector of diets in format c('DIETNAME1','DIETNAME2',...,'DIETNAMEN').}
 
-\item{max_scale}{Maximum scale. Default is two.}
+\item{max_scale}{Maximum bound multiplier, usually 2.}
 
 \item{emission_cols}{Optional parameter. Emission column names if standard dataset isn't used.}
 
 \item{override_min}{If is not null, overrides all minimum values}
+\item{period_scale}{Multiplier for individual food bounds: 1 for weekly inputs (default); 2 reproduces the historical multiplier. The target horizon remains seven days.}
 }
 \value{
 Foods dataframe.

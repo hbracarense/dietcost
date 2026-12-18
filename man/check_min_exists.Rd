@@ -17,5 +17,5 @@ check_min_exists(df, check, col)
 Dataframe.
 }
 \description{
-Looks for a minimum value and sets zero if missing,
+Adds a missing minimum as NA for permitted groups, or zero for disabled groups.
 }

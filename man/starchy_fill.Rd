@@ -19,5 +19,5 @@ starchy_fill(df, starchy_name, serve_identifier, max_identifier)
 Food group dataframe with starchy vegetable minimum and maximum serves columns added.
 }
 \description{
-Adds minimum and maximum serves of starchy vegetables.
+Optional explicit utility: fills missing starchy-vegetable maxima with 100. Does not overwrite defined values and is not called automatically.
 }

@@ -1,6 +1,7 @@
 #' Single-function Monte Carlo simulation and results export.
 #' 
 #' Runs Monte Carlo Simulation and prints results, in .xlsx format, in a single funtion.
+#' A fresh random starting meal is drawn after each newly exported valid diet.
 #' @param dir_path A string containing the path where a directory will be created. This same path will hold the reports Excel workbook.
 #' @param iterations Number of iterations. Integer.
 #' @param foods_df Foods dataframe.

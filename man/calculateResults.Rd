@@ -7,7 +7,7 @@
 calculateResults(path_file, report_path, confidence_interval)
 }
 \arguments{
-\item{path_file}{A string containing the path to the folder containing the .csv files created in the monteCarlo function.}
+\item{path_file}{A string containing the path to the folder containing the .csv files created in the monteCarlo function, or its parent when exactly one run contains meal CSVs.}
 
 \item{report_path}{A string containing the path to where the report will be saved.}
 
@@ -17,5 +17,5 @@ calculateResults(path_file, report_path, confidence_interval)
 No R object return, prints an Excel workbook.
 }
 \description{
-Calculates a confidence interval for several parameters obtained through a Monte Carlo Simulation. This function should be employed only if the standard table supplied with this package is utilized. Prints a .xlsx file in the home directory.
+Calculates a confidence interval for several parameters obtained through a Monte Carlo Simulation. Supports the standard food groups and additional food groups. Prints a .xlsx file in the home directory.
 }

@@ -1,6 +1,6 @@
 #' Starchy vegetables serves addition
 #'
-#' Adds minimum and maximum serves of starchy vegetables.
+#' Optional explicit utility: fills missing starchy-vegetable maxima with 100. Does not overwrite defined values and is not called automatically.
 #' @param df Dataframe.
 #' @param starchy_name Starchy vegetables food group name. Default 'Starchy vegetables'.
 #' @param serve_identifier Serve column identifier. Default 'serve'.
@@ -8,11 +8,11 @@
 #' @return Food group dataframe with starchy vegetable minimum and maximum serves columns added.
 #' @export
 starchy_fill <- function(df,starchy_name, serve_identifier, max_identifier){
-  row = which(df['food_group'] == starchy_name)
-  for(column in which(grepl(serve_identifier,colnames(df))&grepl(max_identifier,colnames(df)))){
-    if((is.numeric(df[row,column]) && df[row,column] == 0)||(is.na(df[row,column]))){
-      df[row,column] <- 100
-    }
+  # Explicit opt-in utility only: never overwrite an explicitly supplied zero.
+  row <- which(df$food_group == starchy_name)
+  for (column in which(grepl(serve_identifier, names(df)) & grepl(max_identifier, names(df)))) {
+    absent <- row[is.na(df[[column]][row])]
+    if (length(absent)) df[[column]][absent] <- 100
   }
-  return(df)
+  df
 }

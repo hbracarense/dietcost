@@ -42,6 +42,13 @@ printResults <- function(file_path, results, person, diet, allowed_varieties,ite
              sheetName = 'Iterations (linked foods)',
              append = TRUE,
              row.names = FALSE)
+  if (!is.null(results[['restart_diagnostics']])) {
+    write.xlsx(results[['restart_diagnostics']],
+               file.path(file_path, file_name),
+               sheetName = 'Restarts',
+               append = TRUE,
+               row.names = FALSE)
+  }
   write.xlsx(as.data.frame(results[['last_meal']]),
              file.path(file_path, file_name),
              sheetName = 'Last meal created',
