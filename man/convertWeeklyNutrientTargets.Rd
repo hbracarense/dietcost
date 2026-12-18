@@ -20,6 +20,7 @@ Converted nutrient targets dataframe.
 }
 \description{
 Converts nutrient targets dataframe to weekly values.
+Missing targets are inactive; a single defined bound is enforced.
 }
 \examples{
 nutrient_targets_wk <- convertWeeklyNutrientTargets(DIETCOST::nutrient_targets, 'C', 'man')

@@ -6,14 +6,10 @@
 #' @param condition Condition that, if is true, will enable radom removal.
 #' @return Random meal plan
 random_plan <- function(df, column, condition){
-  random_parameter <- 0.4
-  for(i in 1:nrow(df)){
-    if(unlist(df[i, column]) %in% condition){
-      selector <- runif(1)
-      if(selector > random_parameter){
-        df <- df[-i,]
-      }
-    }
+  eligible <- which(df[[column]] %in% condition)
+  if (length(eligible)) {
+    remove <- eligible[runif(length(eligible)) > 0.4]
+    if (length(remove)) df <- df[-remove, , drop = FALSE]
   }
-  return(df)
+  df
 }

@@ -7,12 +7,12 @@ linked_milk_low <- c("69029", "79012", "70038", "69043")
 linked_milk_high <- c("79020", "79001", "79036", "79003", "79039")
 
 #Initiates analysis-------------------------------------------------------------
-foods_df <- DIETCOST::foodData(filepath = filepath, redmeat_ids = redmeat_ids, diets = c('C', 'PF', 'H'), max_scale = 2)
+foods_df <- DIETCOST::foodData(filepath = filepath, redmeat_ids = redmeat_ids, diets = c('C', 'PF', 'H'), max_scale = 2, period_scale = 1)
 food_groups_df <- DIETCOST::foodGroupData(filepath = filepath, df_foods = foods_df, diets = c('C', 'PF', 'H'))
-nutrient_targets <- DIETCOST::createNutrientTargets(filepath = filepath, allow_takeaway = FALSE, alcohol_perc_max = 20, discretionary_perc_max = 100)
+nutrient_targets <- DIETCOST::createNutrientTargets(filepath = filepath, allow_takeaway = FALSE)
 
 #Runs a Monte Carlo Simulation--------------------------------------------------
-DIETCOST::monteCarloSimulation('C:/Users/username/directory', 100000, foods_df, nutrient_targets, food_groups_df, person = 'woman', 'PF', c(1,2,3), 0.5, allow_discretionary = TRUE, allow_alcohol = TRUE, allow_takeaway = TRUE, linked_low_1 = linked_bread_low, linked_high_1 = linked_bread_high, linked_low_2 = linked_milk_low, linked_high_2 = linked_milk_high)
+DIETCOST::monteCarloSimulation('C:/Users/username/directory', 100000, foods_df, nutrient_targets, food_groups_df, person = 'woman', 'PF', c(1,2,3), 0.5, allow_discretionary = TRUE, allow_alcohol = TRUE, allow_takeaway = FALSE, linked_low_1 = linked_bread_low, linked_high_1 = linked_bread_high, linked_low_2 = linked_milk_low, linked_high_2 = linked_milk_high)
 
 #Exports results----------------------------------------------------------------
 DIETCOST::calculateResults('folder/results', 'C:/Users/username/directory', 0.05)

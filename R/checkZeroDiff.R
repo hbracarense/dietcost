@@ -5,5 +5,5 @@
 #' @return Boolean. TRUE if all zeroes, FALSE otherwise.
 #' @export
 checkZeroDiff <- function(diff){
-  if(all(diff$value == 0)) return(TRUE) else return(FALSE)
+  return(isTRUE(all(diff$value == 0)))
 }

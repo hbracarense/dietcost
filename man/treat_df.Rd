@@ -4,7 +4,8 @@
 \alias{treat_df}
 \title{Pre-treatment of constraint data}
 \usage{
-treat_df(df, min_identifier, max_identifier, suffix, max_scale, override_min)
+treat_df(df, min_identifier, max_identifier, suffix,
+  max_scale, override_min, period_scale = 1)
 }
 \arguments{
 \item{df}{Dataframe to be treated.}
@@ -15,9 +16,10 @@ treat_df(df, min_identifier, max_identifier, suffix, max_scale, override_min)
 
 \item{suffix}{Suffix to be added to column name.}
 
-\item{max_scale}{Maximum scale. Default is two.}
+\item{max_scale}{Maximum bound multiplier, usually 2.}
 
 \item{override_min}{If is not null, overrides all minimum values.}
+\item{period_scale}{Multiplier for individual food bounds: 1 for weekly inputs (default); 2 reproduces the historical multiplier. The target horizon remains seven days.}
 }
 \value{
 Treated dataframe.

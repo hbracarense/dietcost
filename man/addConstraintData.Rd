@@ -4,7 +4,7 @@
 \alias{addConstraintData}
 \title{Food constraint data addition}
 \usage{
-addConstraintData(filepath, df, diets, max_scale, override_min = NULL)
+addConstraintData(filepath, df, diets, max_scale, override_min = NULL, period_scale = 1)
 }
 \arguments{
 \item{filepath}{Path in which the dataset, in .xlsx format, is stored..}
@@ -16,6 +16,7 @@ addConstraintData(filepath, df, diets, max_scale, override_min = NULL)
 \item{max_scale}{Maximum scale.}
 
 \item{override_min}{If is not null, overrides all minimum values.}
+\item{period_scale}{Multiplier for individual food bounds: 1 for weekly inputs (default); 2 reproduces the historical multiplier. The target horizon remains seven days.}
 }
 \value{
 Foods dataframe with constraints columns.

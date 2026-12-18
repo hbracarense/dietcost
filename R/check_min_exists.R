@@ -1,14 +1,12 @@
 #' Minimum intake food groups check
 #'
-#' Looks for a minimum value and sets zero if missing,
+#' Adds a missing minimum as NA for permitted groups, or zero for disabled groups.
 #' @param df Dataframe.
 #' @param check Boolean variable to permit optional food group.
 #' @param col Minimum percentage intake column name.
 #' @return Dataframe.
 #' @export
 check_min_exists <- function(df, check, col){
-  if(isTRUE(check) && !(col %in% colnames(df))){
-    df[col] <- 0
-  }
-  return(df)
+  if (!col %in% names(df)) df[[col]] <- rep(if (isTRUE(check)) NA_real_ else 0, nrow(df))
+  df
 }

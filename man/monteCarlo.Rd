@@ -70,4 +70,5 @@ List of dataframes, containing results of simulation.
 }
 \description{
 Creates a Monte Carlo simulation to a given number of iterations. A hit meal consists of one that returnz zero difference between nutrient targets and random meal plan, food groups serves and respects lower linked foods serves lower or equal to higher linked foods serves, if existent.
+A fresh random starting meal is drawn after each newly exported valid diet; repeated diets are not exported. Blocked candidates are restarted within the iteration budget. The returned list includes restart diagnostics.
 }

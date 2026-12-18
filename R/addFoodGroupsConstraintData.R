@@ -14,17 +14,11 @@ addFoodGroupsConstraintData <- function(filepath, df, diets){
     standard_name_check(df1, 'food_group')
     check_nom_num_df(df1[,!(names(df1) %in% "food_group")])
     df1 <- treat_groups_df(df1, diets[i])
-    df1['food_group'] <- sapply(df1['food_group'], sauces_protein_discretionary_change)
+    df1$food_group <- sauces_protein_discretionary_change(df1$food_group)
     df <- join_function(df,df1, 'food_group')
-    df <- tryCatch(
-      expr = starchy_fill(df, 'Starchy vegetables', 'serve', 'max'),
-      error = function(e){
-        message('Impossible to fill starchy vegetables serves with parameters informed. Please check your dataset and try again!')
-        stop(e)
-      }
-    )
+    # An absent cell/row is not an explicit zero. Do not add an
+    # implicit starchy vegetable limit; explicit limits are authoritative.
   }
-  df[,!(names(df) %in% c('food_group', 'food_group_id'))] <- df[,!(names(df) %in% c('food_group', 'food_group_id'))] %>% replace(is.na(.), 0)
   message('Food group constraint data added with success.')
   return(df)
 }

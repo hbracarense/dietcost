@@ -1,16 +1,25 @@
-library(DIETCOST)
+# Generate the example food data.
+# Run from the package root. Use the current source, not the installed package.
+stopifnot(file.exists("DESCRIPTION"),
+          file.exists("inst/extdata/dataset.xlsx"))
+pkgload::load_all(path = ".", export_all = FALSE)
 
-#Global parameters--------------------------------------------------------------
-setwd('home/inst/extdata/')
-redmeat_ids <- c(71003, 71008, 71041, 81005, 81021, 81022, 81026, 81027, 81029)
-filepath <- 'dataset.xlsx'
-linked_bread_low <- c("79034", "79015", "79016", "79032", "65048")
-linked_bread_high <- c("80001", "80019", "81029", "81027", "81021", "70044", "69009")
-linked_milk_low <- c("69029", "79012", "70038", "69043")
-linked_milk_high <- c("79020", "79001", "79036", "79003", "79039")
+filepath <- "inst/extdata/dataset.xlsx"
 
-#Initiates analysis-------------------------------------------------------------
-foods <- foodData(filepath = filepath, redmeat_ids = redmeat_ids, diets = c('C', 'PF', 'H'), max_scale = 2)
+redmeat_ids <- c(71003, 71008, 71041, 81005, 81021,
+                 81022, 81026, 81027, 81029)
+diets <- c("C", "PF", "H")
 
-#Exports to data/ folder--------------------------------------------------------
-usethis::use_data(foods, overwrite = TRUE)
+foods <- DIETCOST::foodData(
+  filepath = filepath,
+  redmeat_ids = redmeat_ids,
+  diets = diets,
+  max_scale = 2,
+  period_scale = 1
+)
+
+# A temporary output directory may be supplied for reproducibility checks.
+output_dir <- getOption("DIETCOST.data_raw_output_dir", "data")
+if (!dir.exists(output_dir)) dir.create(output_dir, recursive = TRUE)
+save(foods, file = file.path(output_dir, "foods.rda"),
+     compress = "bzip2")

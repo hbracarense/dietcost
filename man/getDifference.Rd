@@ -18,4 +18,5 @@ Differences dataframe.
 }
 \description{
 Applies difference calculation to entire dataset.
+Missing bounds are unconstrained; defined targets without calculated values are rejected. Undefined calculated values do not pass validation.
 }

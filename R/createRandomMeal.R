@@ -69,20 +69,20 @@ createRandomMeal <- function(foods_df, targets_df, person, diet, allowed_varieti
                                                                              all_of(emission_cols),
                                                                              all_of(nutrient_cols),
                                                                              all_of('price'))
-  if(!isTRUE(allow_discretionary)||(isTRUE(allow_discretionary) && targets_df$discretionary_perc_max == 0) && ('Discretionary foods' %in% foods_df$food_group)){
+  if(!isTRUE(allow_discretionary) || isTRUE(targets_df[["discretionary_perc_max"]] == 0)){
     foods_df <- foods_df %>% filter(.data$food_group_id != discretionary_id)
   }
-  if(!isTRUE(allow_alcohol)||(isTRUE(allow_alcohol) && targets_df$alcohol_perc_max == 0) && ('Alcohol' %in% foods_df$food_group)){
+  if(!isTRUE(allow_alcohol) || isTRUE(targets_df[["alcohol_perc_max"]] == 0)){
     foods_df <- foods_df %>% filter(.data$food_group_id != alcohol_id)
   }
-  if(!isTRUE(allow_takeaway)||(isTRUE(allow_takeaway) && targets_df$takeaway_perc_max == 0) && ('Takeaway' %in% foods_df$food_group)){
+  if(!isTRUE(allow_takeaway) || isTRUE(targets_df[["takeaway_perc_max"]] == 0)){
     foods_df <- foods_df %>% filter(.data$food_group_id != takeaway_id)
   }
   foods_df$intake <- double(nrow(foods_df))
   foods_df <- random_plan(foods_df, 'food_group_id', discretionary_id)
   foods_df <- random_plan(foods_df, 'food_group_id', alcohol_id)
   foods_df <- random_plan(foods_df, 'food_group_id', takeaway_id)
-  for(i in 1:nrow(foods_df)){
+  for(i in seq_len(nrow(foods_df))){
     
     ifelse(unlist(foods_df[i,min])<=unlist(foods_df[i,max]),
            {
