@@ -1,3 +1,11 @@
+# Limit JVM parallelism during regression testing.
+options(java.parameters = c(
+  getOption("java.parameters"),
+  "-XX:+IgnoreUnrecognizedVMOptions",
+  "-XX:ActiveProcessorCount=1",
+  "-XX:+UseSerialGC"
+))
+
 # Tests for saved CSV report inputs, totals and confidence intervals.
 library(DIETCOST)
 num_equal <- function(x,y) stopifnot(isTRUE(all.equal(as.numeric(x), as.numeric(y), tolerance = 1e-8)))

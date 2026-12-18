@@ -1,0 +1,36 @@
+name: CRAN Linux check
+on:
+  push:
+    branches: [cran-cpu-note]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      _R_CHECK_TIMINGS_: '0'
+      _R_CHECK_TEST_TIMING_CPU_TO_ELAPSED_THRESHOLD_: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: devel
+          use-public-rspm: true
+      - name: Configure Java
+        run: sudo --preserve-env=JAVA_HOME "$(command -v R)" CMD javareconf
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          needs: check
+      - name: Build package
+        run: R CMD build .
+      - name: Check package
+        run: R CMD check --as-cran --no-manual DIETCOST_1.0.0.1.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: DIETCOST-Linux-check
+          path: DIETCOST.Rcheck/
